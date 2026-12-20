@@ -25,7 +25,7 @@
     }
 
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; overflow-x: hidden; }
     body {
       margin: 0;
       font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
@@ -33,6 +33,11 @@
       color: var(--ink);
       font-size: var(--body-size);
       line-height: 1.8;
+      overflow-x: hidden;
+    }
+    svg { max-width: 100%; height: auto; }
+    .hero > *, .two-col > *, .ep-banner > *, .beats-grid > *, .mirror-box > * {
+      min-width: 0;
     }
 
     /* Sticky Top Toolbar */
@@ -57,11 +62,13 @@
     }
     .topbar-brand {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       font-weight: 800;
       font-size: 1.02rem;
       letter-spacing: 0.4px;
+      min-width: 0;
     }
     .exclusive-chip {
       background: var(--gold-bright);
@@ -582,7 +589,15 @@
     @media (max-width: 520px) {
       .workflow-grid { grid-template-columns: 1fr; }
       .hero-stats { grid-template-columns: 1fr; }
-      .topbar-brand { font-size: 0.94rem; }
+      .topbar-inner { padding: 10px 14px; }
+      .topbar-brand { font-size: 0.9rem; }
+      .topbar-actions { width: 100%; gap: 6px; }
+      .btn-mode { padding: 5px 9px; font-size: 0.78rem; }
+      .quick-nav-inner { padding: 8px 14px; gap: 6px; }
+      .nav-pill { font-size: 0.78rem; padding: 5px 10px; }
+      .container { padding: 18px 14px 60px; }
+      .hero { padding: 22px 16px; border-radius: 18px; }
+      .hero h1 { font-size: 1.38rem; }
       .thumb-line2 { font-size: 1.25rem; }
     }
   </style>
@@ -630,7 +645,7 @@
     <section class="hero hide-in-tele">
       <div>
         <div class="hero-eyebrow">2026-12 定案・16:9 橫式拍攝・長短片一次備好</div>
-        <h1>每月只開鏡 1 小時，<br>在《乾淨世界》穩定輸出 4 長片＋5 短片</h1>
+        <h1>每月只開鏡 1 小時，<br>《乾淨世界》穩定輸出<br>4 支長片 ＋ 5 支短片</h1>
         <p>專為大樹教練「隨性發揮」習慣設計的完整腳本與短片切點手冊。所有成品皆為 <strong>《乾淨世界》獨家首發／獨家發布</strong>，絕不外流其他平台；您只要說真實故事，後製字幕、去停頓、短片切片與封面全交給 Mac 一條龍包辦。</p>
         <div class="hero-stats">
           <div class="stat-box">
